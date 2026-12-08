@@ -4083,7 +4083,7 @@ static __always_inline int __xdp_do_redirect_frame(struct bpf_redirect_info *ri,
 
 	switch (map_type) {
 	case BPF_MAP_TYPE_DEVMAP:
-		fallthrough;
+		/* fallthrough */
 	case BPF_MAP_TYPE_DEVMAP_HASH:
 		if (unlikely(flags & BPF_F_BROADCAST)) {
 			map = READ_ONCE(ri->map);
@@ -4116,7 +4116,7 @@ static __always_inline int __xdp_do_redirect_frame(struct bpf_redirect_info *ri,
 			err = dev_xdp_enqueue(fwd, xdpf, dev);
 			break;
 		}
-		fallthrough;
+		/* fallthrough */
 	default:
 		err = -EBADRQC;
 	}
@@ -4171,7 +4171,7 @@ static int xdp_do_generic_redirect_map(struct net_device *dev,
 
 	switch (map_type) {
 	case BPF_MAP_TYPE_DEVMAP:
-		fallthrough;
+		/* fallthrough */
 	case BPF_MAP_TYPE_DEVMAP_HASH:
 		if (unlikely(flags & BPF_F_BROADCAST)) {
 			map = READ_ONCE(ri->map);
@@ -4946,7 +4946,7 @@ static int _bpf_setsockopt(struct sock *sk, int level, int optname,
 				ifindex = dev->ifindex;
 				dev_put(dev);
 			}
-			fallthrough;
+			/* fallthrough */
 		case SO_BINDTOIFINDEX:
 			if (optname == SO_BINDTOIFINDEX)
 				ifindex = val;
